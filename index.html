@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CR Control de Cheques</title>
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "a0de52c6-0835-4289-bd83-19e6b9ee0032",
+    safari_web_id: "web.onesignal.auto.668b47bc-14aa-4b15-bbce-a605ba29fca6",
+    serviceWorkerPath: "cr-control-cheques/OneSignalSDKWorker.js",
+    serviceWorkerParam: {
+      scope: "/cr-control-cheques/"
+    },
+    notifyButton: {
+      enable: true
+    }
+  });
+
+  document.getElementById("activar").onclick = async function() {
+    await OneSignal.Notifications.requestPermission();
+  };
+});
+</script>
+
+<style>
+body {
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px 20px;
+}
+button {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 18px;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<h1>C|R TRANSPORTES</h1>
+<h3>CUELLO RAMÍREZ</h3>
+<h2>CONTROL DE CHEQUES</h2>
+<p>Alertas de vencimientos y pagos</p>
+
+<button id="activar">
+🔔 Activar notificaciones
+</button>
+
+<p>Recordatorios de cheques pendientes.</p>
+</body>
+</html>
